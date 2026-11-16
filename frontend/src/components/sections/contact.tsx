@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { known } from "@/content/schema";
 import { site } from "@/content/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 
 const row = "grid min-w-0 gap-1 border-t border-brand-deep py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6 sm:py-5";
 const label = "font-display text-base font-semibold text-brand-soft";
@@ -45,10 +45,10 @@ export function Contact() {
           <div className={row}>
             <dt className={label}>WhatsApp</dt>
             <dd>
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={link}>
+              <WhatsAppLink target="_blank" rel="noopener noreferrer" className={link}>
                 {contact.whatsapp.display}
                 <span className="sr-only"> (abre WhatsApp en otra pestaña)</span>
-              </a>
+              </WhatsAppLink>
             </dd>
           </div>
           <div className={row}>

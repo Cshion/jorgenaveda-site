@@ -1,5 +1,5 @@
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 
 /**
  * Solo glifo blanco sobre el verde oficial #25D366 (sin texto). El aro oscuro da el contraste 3:1
@@ -7,8 +7,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
  */
 export function FloatingWhatsApp() {
   return (
-    <a
-      href={buildWhatsAppUrl()}
+    <WhatsAppLink
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribir por WhatsApp al Dr. Naveda (abre WhatsApp en otra pestaña)"
@@ -19,6 +18,6 @@ export function FloatingWhatsApp() {
       }}
     >
       <WhatsAppIcon className="size-8 sm:size-9" />
-    </a>
+    </WhatsAppLink>
   );
 }

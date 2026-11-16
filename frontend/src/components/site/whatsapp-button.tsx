@@ -1,7 +1,7 @@
 import type { VariantProps } from "class-variance-authority";
 import { Button, type buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 
 type Props = {
   message?: string;
@@ -21,11 +21,11 @@ export function WhatsAppButton({
 }: Props) {
   return (
     <Button asChild variant={variant} size={size} className={className}>
-      <a href={buildWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer">
+      <WhatsAppLink message={message} target="_blank" rel="noopener noreferrer">
         <WhatsAppIcon />
         {children}
         <span className="sr-only"> (abre WhatsApp en otra pestaña)</span>
-      </a>
+      </WhatsAppLink>
     </Button>
   );
 }

@@ -19,6 +19,11 @@ npm run start -- --hostname 127.0.0.1 --port 3107   # requiere build previo
 Requiere Node.js 20.9 o posterior (probado con Node 24). El build descarga Sora y Onest desde
 Google Fonts, por lo que necesita red la primera vez.
 
+## Analytics
+
+Vercel Web Analytics está integrado en el layout global mediante `@vercel/analytics/next`.
+Para recibir métricas, habilita **Web Analytics** en el proyecto de Vercel y despliega los cambios.
+
 ## Variable de entorno
 
 | Variable | Por defecto | Uso |
@@ -56,6 +61,9 @@ Todo el texto vive en `src/content/site.ts` y `src/content/zones.ts` y se valida
 
 - Número y mensaje por defecto de WhatsApp: `src/lib/whatsapp.ts` (única fuente de la URL `wa.me`).
 - Mensaje contextual de cada zona: campo `whatsappMessage` en `zones.ts`.
+- Todos los enlaces de WhatsApp añaden «Vengo desde {host}.» al mensaje usando el host
+  actual del navegador (incluye el puerto si existe, sin ruta ni parámetros). No depende de
+  `NEXT_PUBLIC_SITE_URL`. Sin JavaScript se conserva el mensaje base, sin el host.
 - Nueva zona: añadir su slug en `schema.ts` (`zoneSlugs`), su entrada en `zones.ts` y un icono en
   `components/site/zone-icons.tsx`.
 - Colores y tipografía: tokens OKLCH en `src/app/globals.css`.

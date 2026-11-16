@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Onest, Sora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
 import { site } from "@/content/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/site/whatsapp-link";
 
 export function Footer() {
   const { doctor, contact, zones, copy } = site;
@@ -35,14 +35,13 @@ export function Footer() {
           <h3 className="font-display text-lg font-semibold text-brand-deep">Contacto</h3>
           <ul className="mt-3 flex flex-col">
             <li>
-              <a
-                href={buildWhatsAppUrl()}
+              <WhatsAppLink
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:text-brand hover:underline"
               >
                 WhatsApp {contact.whatsapp.display}
-              </a>
+              </WhatsAppLink>
             </li>
             <li>
               <a

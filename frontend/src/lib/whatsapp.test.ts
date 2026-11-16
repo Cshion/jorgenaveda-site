@@ -29,4 +29,28 @@ describe("buildWhatsAppUrl", () => {
     expect(url).not.toMatch(/\s/);
     expect(new URL(url).searchParams.get("text")).toBe(message);
   });
+
+  it.each(["dr.jorgenaveda.com", "preview.example.com", "localhost:3000"])(
+    "incluye el host actual %s en el mensaje por defecto",
+    (host) => {
+      const url = new URL(buildWhatsAppUrl(undefined, host));
+      expect(url.searchParams.get("text")).toBe(
+        `${DEFAULT_WHATSAPP_MESSAGE} Vengo desde ${host}.`,
+      );
+    },
+  );
+
+  it("conserva el mensaje de la zona y codifica el origen junto con el texto", () => {
+    const message = "Hola Dr. Naveda, tengo molestias en la rodilla. ¿Atienden?";
+    const text = `${message} Vengo desde preview.example.com.`;
+    const url = buildWhatsAppUrl(`  ${message}  `, "preview.example.com");
+    expect(new URL(url).searchParams.get("text")).toBe(text);
+    expect(url).toContain(encodeURIComponent(text));
+  });
+
+  it("incluye el origen aunque el mensaje esté vacío", () => {
+    expect(
+      new URL(buildWhatsAppUrl("   ", "example.com")).searchParams.get("text"),
+    ).toBe(`${DEFAULT_WHATSAPP_MESSAGE} Vengo desde example.com.`);
+  });
 });
