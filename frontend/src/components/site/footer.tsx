@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
 import { site } from "@/content/site";
@@ -60,9 +61,29 @@ export function Footer() {
       <div className="wrap mt-10 sm:mt-14">
         <div className="border-t border-line pt-8">
           <p className="measure text-note text-ink-soft">{copy.disclaimer}</p>
-          <p className="mt-2 text-note text-ink-soft">
-            © {doctor.name}. {doctor.title}, CMP {doctor.cmp}.
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-note text-ink-soft">
+            <p>
+              © {doctor.name}. {doctor.title}, CMP {doctor.cmp}.
+            </p>
+            <p className="ml-auto flex items-center gap-2 whitespace-nowrap">
+              Desarrollado por{" "}
+              <a
+                href="https://www.godatify.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Datify (abre en otra pestaña)"
+                className="inline-flex min-h-11 items-center rounded-md bg-brand-deep px-2 transition-colors hover:bg-brand"
+              >
+                <Image
+                  src="/brand/datify-white.png"
+                  alt="Datify"
+                  width={1200}
+                  height={500}
+                  className="h-8 w-auto"
+                />
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
